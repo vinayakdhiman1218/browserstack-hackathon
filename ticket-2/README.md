@@ -10,4 +10,6 @@ Major
 Fix it
 
 ## Test
-The boundary automation is in the Encore test suite as `discount-save10-vip-boundary.spec.js`.
+[WebdriverIO regression test](discount-save10-vip-boundary.spec.js)
+
+Only C6 qualifies for the 10% discount. The expected total is $120 + $58.50. Discounting A1 as well reduces the total by another $12.

@@ -1,0 +1,4 @@
+Severity,Rule,WCAG Version,Affected Elements,Description
+serious,Text Element Color Contrast (Minimum),WCAG 2.1,7,"Text elements should have a minimum contrast ratio with their background: 4.5:1 for small text and 3:1 for large text."
+moderate,Missing Heading,WCAG 2.1,7,"Ensure that text elements visually functioning as headings are programmatically marked as headings"
+minor,Accessibility Label at front,WCAG 2.1,5,"As a best practice, text of the label should be at the start of the accessible name."

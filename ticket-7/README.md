@@ -1,7 +1,22 @@
 # Ticket 7 — Event List Reordering
 
 ## What's wrong
-After the event list re-sorts when an event becomes sold out, tapping the old screen position opens a different event. The stale position is acted on instead of the event currently displayed there.
+The test reused the original coordinates of Late Night Jazz after the list reordered. That position then opened City Derby Night.
+
+## Fix and verification
+
+The [corrected test](tests/test_event_list_locator.py) finds the sold-out card by resource ID `event-card-soldout-evt-17`, taps it and verifies the event title. The [baseline run](https://app-automate.browserstack.com/dashboard/v2/builds/044f6bd67695e9634fd52a9fa49390218a40ed12) failed. The rerun passed.
+
+From this folder, install the dependencies in a virtual environment and copy the example configuration.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp browserstack.example.yml browserstack.yml
+```
+
+Fill in the local BrowserStack credentials and uploaded app ID in the ignored `browserstack.yml`. Run `browserstack-sdk pytest tests/test_event_list_locator.py`.
 
 ## Severity
 Major

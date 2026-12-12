@@ -1,0 +1,9 @@
+userName: YOUR_USERNAME
+accessKey: YOUR_ACCESS_KEY
+app: "bs://YOUR_APP_ID"
+platforms:
+  - platformName: android
+    deviceName: Samsung Galaxy S23
+    platformVersion: "13.0"
+projectName: Encore Hackathon
+buildName: Ticket 7 event list locator

@@ -1,19 +1,32 @@
-# BrowserStack Ticket 7 Fix
+# BrowserStack Hackathon · Encore Android
 
-This repository contains only the Ticket 7 automation fix and its result.
+Each ticket has its own folder with the available test code, results or reproduction steps. The Google Form contains the submitted answers. Start with the ticket number to review the supporting work.
 
-## Problem
+| Ticket | Area | Contents |
+| --- | --- | --- |
+| [01](ticket-1/) | Booking coverage | Same-venue test design |
+| [02](ticket-2/) | SAVE10 | Mixed-tier pricing regression test |
+| [03](ticket-3/) | Event time | Four-device comparison and session links |
+| [04](ticket-4/) | VIP payment | Original failing test and reproduction |
+| [05](ticket-5/) | Accessibility | Seat label contrast and scan summary |
+| [06](ticket-6/) | Guest checkout | Three-seat payment reproduction |
+| [07](ticket-7/) | Event list | Python locator fix and passing rerun |
+| [08](ticket-8/) | Seat availability | Cross-event isolation check |
+| [09](ticket-9/) | Seat count | Phone and tablet comparison procedure |
 
-The original test captured screen coordinates for `Late Night Jazz`, then reused those coordinates after the event list re-sorted sold-out events. The coordinate pointed to `City Derby Night`, producing a false failure.
+## Run the Android tests
 
-## Fix
+Use the Encore APK from the [shared test suite](https://github.com/pujagani/encore-test-suite). Upload it to App Automate and set `BROWSERSTACK_USERNAME`, `BROWSERSTACK_ACCESS_KEY`, `BROWSERSTACK_APP_ID`, `BROWSERSTACK_DEVICE` and `BROWSERSTACK_OS_VERSION` in your shell. Use the uploaded app's bs:// identifier.
 
-The test now re-locates `event-card-soldout-evt-17` by stable resource ID after the re-sort and clicks that element directly.
+With Node.js 20 and npm, run one test at a time from the repository root.
 
-## Result
+```sh
+npm ci
+npm test -- --spec ticket-2/discount-save10-vip-boundary.spec.js
+npm test -- --spec ticket-3/event-date-display.spec.js
+npm test -- --spec ticket-4/vip-booking-payment.spec.js
+```
 
-The baseline failure was reproduced on Samsung Galaxy S23, Android 13. The corrected test is ready for a BrowserStack rerun. The original failed build is documented here:
+Use a fresh app session for each scenario. Tickets 2 and 4 exercise known failures. Ticket 3 records displayed text for comparison across devices. [Ticket 7](ticket-7/) uses Python and Appium.
 
-https://app-automate.browserstack.com/dashboard/v2/builds/044f6bd67695e9634fd52a9fa49390218a40ed12
-
-The rerun could not be started from the local shell because BrowserStack credentials were unavailable.
+The shared suite supplies the baseline scripts for Tickets 3 and 4 and the original locator test for Ticket 7. BrowserStack dashboard links may require sign-in.

@@ -1,7 +1,9 @@
 # Ticket 3 — Event Date Display
 
 ## Finding
-The EventDateDisplayTest passed on all four devices. The date is consistent, but the time format differs: Samsung Galaxy S21 (Android 11), Samsung Galaxy Tab S8 (Android 12), and Motorola Moto G71 5G (Android 11) show 24-hour `19:30`; Google Pixel 8 (Android 14) shows 12-hour `7:30 PM`.
+[Event date display test](event-date-display.spec.js)
+
+The four devices showed the same date and time. Samsung Galaxy S21 (Android 11), Samsung Galaxy Tab S8 (Android 12) and Motorola Moto G71 5G (Android 11) displayed `19:30`. Google Pixel 8 (Android 14) displayed `7:30 PM`.
 
 ## Why
 The app may be following the device's 12/24-hour locale setting or applying different formatting on newer Android. This is a product consistency finding, not a test failure.
